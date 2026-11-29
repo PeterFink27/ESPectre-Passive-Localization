@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESPectre Room Tracker</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <h1>ESPectre</h1>
+        <p class="sub">Live occupancy</p>
+      </div>
+      <div class="status-strip" aria-live="polite">
+        <div class="chip" id="dash-chip">
+          <span class="dot" id="dash-dot"></span>
+          <span id="dash-status">Waiting</span>
+        </div>
+        <div class="chip" id="model-chip">
+          <span class="k">Model</span>
+          <span id="model-name">—</span>
+        </div>
+        <div class="chip">
+          <span class="k">Updated</span>
+          <span id="updated-at">—</span>
+        </div>
+        <div class="chip" id="mode-chip">
+          <span id="mode-label">idle</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="plan-panel">
+        <div class="legend">
+          <div class="legend-item">
+            <span class="marker actual small">A</span>
+            Actual
+          </div>
+          <div class="legend-item default-tracker">
+            <span class="marker tracker small">T</span>
+            Tracker
+          </div>
+          <div class="legend-item boost-only">
+            <span class="marker baseline small">B</span>
+            Baseline RF
+          </div>
+          <div class="legend-item boost-only">
+            <span class="marker boosted small"><span class="glyph">+</span></span>
+            Boosted RF
+          </div>
+          <p class="legend-note">Markers stay visible when they agree. Click a room or press n / h / b / r.</p>
+        </div>
+
+        <div class="plan" id="plan">
+          <button class="outside room" type="button" data-room="No_Movement" aria-label="Outside, no movement">
+            <span class="room-name">Outside / No Movement</span>
+            <span class="doorway vertical" aria-hidden="true"></span>
+            <div class="marker-slot" data-slot="No_Movement"></div>
+          </button>
+
+          <div class="apartment">
+            <button class="room hallway" type="button" data-room="Hallway" aria-label="Hallway">
+              <span class="room-name">Hallway</span>
+              <div class="marker-slot" data-slot="Hallway"></div>
+            </button>
+            <span class="doorway" aria-hidden="true"></span>
+            <button class="room bedroom" type="button" data-room="Bedroom_A" aria-label="Bedroom A">
+              <span class="room-name">Bedroom A</span>
+              <div class="marker-slot" data-slot="Bedroom_A"></div>
+            </button>
+            <span class="doorway" aria-hidden="true"></span>
+            <button class="room bathroom" type="button" data-room="Bathroom_A" aria-label="Bathroom A">
+              <span class="room-name">Bathroom A</span>
+              <div class="marker-slot" data-slot="Bathroom_A"></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="diag">
+        <section class="card">
+          <h2>Predictions</h2>
+          <div class="pred-row" id="pred-row">
+            <div>
+              <span class="k">Actual</span>
+              <strong id="actual-label">—</strong>
+            </div>
+            <div>
+              <span class="k" id="tracker-caption">Tracker</span>
+              <strong id="tracker-label">—</strong>
+            </div>
+            <div class="boost-only">
+              <span class="k">Boosted RF</span>
+              <strong id="boosted-label">—</strong>
+            </div>
+          </div>
+          <div class="raw-box" id="raw-box">
+            <span class="k" id="raw-caption">Raw model</span>
+            <strong id="raw-label">—</strong>
+            <p class="hint" id="hold-hint"></p>
+          </div>
+          <p class="agree" id="agree-line"></p>
+        </section>
+
+        <section class="card">
+          <h2 id="scores-heading">Class scores</h2>
+          <div id="scores" class="scores"></div>
+          <p class="hint" id="scores-hint"></p>
+        </section>
+
+        <section class="card">
+          <h2>Sensors</h2>
+          <div id="sensors" class="sensors"></div>
+        </section>
+
+        <section class="card keys">
+          <h2>Label keys</h2>
+          <ul>
+            <li><kbd>n</kbd> Outside / No Movement</li>
+            <li><kbd>h</kbd> Hallway</li>
+            <li><kbd>b</kbd> Bedroom A</li>
+            <li><kbd>r</kbd> Bathroom A</li>
+          </ul>
+          <p class="hint">Labels are for display and evaluation only. They do not change the model or tracker.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

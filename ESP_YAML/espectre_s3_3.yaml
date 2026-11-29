@@ -1,0 +1,32 @@
+esphome:
+  name: espectre-s3-3
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: ESP32S3
+  framework:
+    type: esp-idf
+
+wifi:
+  networks:
+    - ssid: "Rambler Athens"
+      password: "ChangeWhiteAkita"
+      bssid: E2:01:A6:60:7E:4B
+
+logger:
+  level: INFO
+
+api:
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/francescopace/espectre
+      path: src/cpp/frontend/esphome/components
+    components: [espectre]
+
+espectre:
+  detection_algorithm: high_accuracy

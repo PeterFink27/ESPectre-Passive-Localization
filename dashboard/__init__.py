@@ -1,0 +1,1 @@
+"""Local ESPectre occupancy dashboard."""

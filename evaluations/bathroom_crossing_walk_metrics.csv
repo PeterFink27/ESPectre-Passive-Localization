@@ -1,0 +1,9 @@
+session_id,source,t_entry,threshold,baseline_within_10s,baseline_first_detection_s,baseline_false_bedroom_entries,baseline_bath_recall_after_10s,baseline_returned_bed_then_empty,detector_within_10s,detector_first_detection_s,detector_false_bedroom_entries,detector_bath_recall_after_10s,detector_returned_bed_then_empty,complete_exit_walk
+20261005_172820_86c517,live,58.186,0.75,True,3.7349999999999994,0,1.0,False,False,,4,1.0,False,True
+20261121_095833_48d0ba,live,52.922,0.75,True,8.611000000000004,0,0.39285714285714285,,True,3.7390000000000043,1,0.9285714285714286,,False
+20261121_100824_9e277e,live,68.322,0.7,False,,2,0.0,True,True,4.852999999999994,2,0.0,True,True
+20261121_101436_7a3046,live,32.71,0.75,True,8.100999999999999,0,0.9393939393939394,True,True,6.5020000000000024,0,0.9393939393939394,True,True
+20261121_103601_6baaac,live,34.795,0.8,False,14.539000000000001,1,0.5238095238095238,True,True,7.552,2,0.9047619047619048,True,True
+20261121_103757_3d53e9,live,29.493,0.8,True,9.640000000000004,0,0.66,True,True,5.888000000000002,1,0.74,False,True
+20261121_102538_dc5ecb,live_compare,48.876,0.75,True,5.378,0,0.875,,True,0.5290000000000035,0,0.875,,False
+20261121_104334_e20259,live_compare,35.447,0.75,False,24.275999999999996,0,0.14705882352941177,True,True,3.2169999999999987,1,0.35294117647058826,True,True

@@ -1,0 +1,96 @@
+Bedroom_A → Bathroom_A crossing detector
+==============================================================================
+
+Sensors used as the two room boards: esp32_1 (bathroom-side) and
+esp32_2 (bedroom-side), based on static-session mean Movement Scores.
+esp32_3 is hallway-leaning and is used only for per-sensor change features.
+
+Labeling
+--------
+Positives: samples in [0.0s, 2.5s] after each labeled Bedroom_A → Bathroom_A key press.
+That interval is the entry event itself. Later bathroom standing-still is not treated as a crossing.
+Negatives: Bedroom_A samples at least 3.0s from any Bedroom↔Bathroom doorway. Ambiguous approach/exit windows are excluded.
+Features at time t use only sensor history at or before t, lags 1s/2s/3s:
+  current scores; per-sensor change; room difference esp32_1-esp32_2;
+  change in that difference.
+
+Usable labeled crossings
+------------------------
+  20261005_165938_05f456  [transition]  t=45.7s  bed_before=15.1s  bath_stay=6.5s  usable
+  20261005_165938_05f456  [transition]  t=61.7s  bed_before=9.0s  bath_stay=7.5s  usable
+  20261005_170327_250122  [transition]  t=50.2s  bed_before=10.5s  bath_stay=6.0s  usable
+  20261005_170327_250122  [transition]  t=66.3s  bed_before=9.5s  bath_stay=10.5s  usable
+  20261005_170530_79fc5c  [transition]  t=53.2s  bed_before=11.0s  bath_stay=18.1s  usable
+  20261005_170530_79fc5c  [transition]  t=87.3s  bed_before=15.6s  bath_stay=17.1s  usable
+  20261005_170752_dea605  [transition]  t=68.8s  bed_before=3.5s  bath_stay=8.0s  usable
+  20261005_172820_86c517  [live]  t=58.2s  bed_before=28.4s  bath_stay=22.0s  usable
+  20261121_095833_48d0ba  [live]  t=52.9s  bed_before=16.8s  bath_stay=24.8s  usable
+  20261121_100824_9e277e  [live]  t=68.3s  bed_before=29.2s  bath_stay=16.7s  usable
+  20261121_101436_7a3046  [live]  t=32.7s  bed_before=16.7s  bath_stay=27.5s  usable
+  20261121_103601_6baaac  [live]  t=34.8s  bed_before=21.0s  bath_stay=21.0s  usable
+  20261121_103757_3d53e9  [live]  t=29.5s  bed_before=15.6s  bath_stay=36.6s  usable
+  20261121_102538_dc5ecb  [live_compare]  t=48.9s  bed_before=22.6s  bath_stay=27.0s  usable
+  20261121_104334_e20259  [live_compare]  t=35.4s  bed_before=15.6s  bath_stay=46.3s  usable
+
+Sessions with at least one usable crossing: 20261005_165938_05f456, 20261005_170327_250122, 20261005_170530_79fc5c, 20261005_170752_dea605, 20261005_172820_86c517, 20261121_095833_48d0ba, 20261121_100824_9e277e, 20261121_101436_7a3046, 20261121_103601_6baaac, 20261121_103757_3d53e9, 20261121_102538_dc5ecb, 20261121_104334_e20259
+
+Labeled windows: 656  (positives=75, negatives=581)
+
+Leave-one-walk-out detector + live tracker replay
+-------------------------------------------------
+Tracker replay uses bathroom-exit confirmations=10. The detector may force Bathroom_A only while the tracker is in Bedroom_A.
+
+20261005_165938_05f456 [transition]  threshold=0.70  train_event_recall=0.77  holdout_window_AUC=0.787
+  detector-only entry t=45.7s  within_10s=True  first=2.01s  false_bed_entries=1
+  detector-only entry t=61.7s  within_10s=True  first=1.50s  false_bed_entries=1
+20261005_170327_250122 [transition]  threshold=0.80  train_event_recall=0.85  holdout_window_AUC=0.662
+  detector-only entry t=50.2s  within_10s=False  first=never  false_bed_entries=1
+  detector-only entry t=66.3s  within_10s=False  first=never  false_bed_entries=1
+20261005_170530_79fc5c [transition]  threshold=0.70  train_event_recall=0.77  holdout_window_AUC=0.754
+  detector-only entry t=53.2s  within_10s=True  first=2.01s  false_bed_entries=2
+  detector-only entry t=87.3s  within_10s=True  first=1.51s  false_bed_entries=2
+20261005_170752_dea605 [transition]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.978
+  detector-only entry t=68.8s  within_10s=True  first=1.00s  false_bed_entries=1
+20261005_172820_86c517 [live]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.184
+  detector-only entry t=58.2s  within_10s=False  first=never  false_bed_entries=8
+  RF tracker          within_10s=True  first=3.73s  false_bed=0  bath_recall_after_10s=100.0%  return_bed_empty=False
+  RF tracker+detector within_10s=False  first=never  false_bed=4  bath_recall_after_10s=100.0%  return_bed_empty=False
+20261121_095833_48d0ba [live]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.671
+  detector-only entry t=52.9s  within_10s=True  first=3.74s  false_bed_entries=1
+  RF tracker          within_10s=True  first=8.61s  false_bed=0  bath_recall_after_10s=39.3%  return_bed_empty=None
+  RF tracker+detector within_10s=True  first=3.74s  false_bed=1  bath_recall_after_10s=92.9%  return_bed_empty=None
+20261121_100824_9e277e [live]  threshold=0.70  train_event_recall=0.93  holdout_window_AUC=0.609
+  detector-only entry t=68.3s  within_10s=True  first=4.85s  false_bed_entries=2
+  RF tracker          within_10s=False  first=never  false_bed=2  bath_recall_after_10s=0.0%  return_bed_empty=True
+  RF tracker+detector within_10s=True  first=4.85s  false_bed=2  bath_recall_after_10s=0.0%  return_bed_empty=True
+20261121_101436_7a3046 [live]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.578
+  detector-only entry t=32.7s  within_10s=True  first=6.50s  false_bed_entries=0
+  RF tracker          within_10s=True  first=8.10s  false_bed=0  bath_recall_after_10s=93.9%  return_bed_empty=True
+  RF tracker+detector within_10s=True  first=6.50s  false_bed=0  bath_recall_after_10s=93.9%  return_bed_empty=True
+20261121_103601_6baaac [live]  threshold=0.80  train_event_recall=0.79  holdout_window_AUC=0.389
+  detector-only entry t=34.8s  within_10s=True  first=5.39s  false_bed_entries=2
+  RF tracker          within_10s=False  first=14.54s  false_bed=1  bath_recall_after_10s=52.4%  return_bed_empty=True
+  RF tracker+detector within_10s=True  first=7.55s  false_bed=2  bath_recall_after_10s=90.5%  return_bed_empty=True
+20261121_103757_3d53e9 [live]  threshold=0.80  train_event_recall=0.64  holdout_window_AUC=0.706
+  detector-only entry t=29.5s  within_10s=True  first=5.89s  false_bed_entries=1
+  RF tracker          within_10s=True  first=9.64s  false_bed=0  bath_recall_after_10s=66.0%  return_bed_empty=True
+  RF tracker+detector within_10s=True  first=5.89s  false_bed=1  bath_recall_after_10s=74.0%  return_bed_empty=False
+20261121_102538_dc5ecb [live_compare]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.828
+  detector-only entry t=48.9s  within_10s=True  first=0.53s  false_bed_entries=0
+  RF tracker          within_10s=True  first=5.38s  false_bed=0  bath_recall_after_10s=87.5%  return_bed_empty=None
+  RF tracker+detector within_10s=True  first=0.53s  false_bed=0  bath_recall_after_10s=87.5%  return_bed_empty=None
+20261121_104334_e20259 [live_compare]  threshold=0.75  train_event_recall=0.79  holdout_window_AUC=0.594
+  detector-only entry t=35.4s  within_10s=True  first=3.22s  false_bed_entries=2
+  RF tracker          within_10s=False  first=24.28s  false_bed=0  bath_recall_after_10s=14.7%  return_bed_empty=True
+  RF tracker+detector within_10s=True  first=3.22s  false_bed=1  bath_recall_after_10s=35.3%  return_bed_empty=True
+
+Verdict
+-------
+Live walks with RF probabilities: 8. Within 10s: tracker 5/8 vs tracker+detector 7/8.
+Walks with a clearly earlier bathroom lock: 7/8. Walks with extra Bedroom_A false entries: 5/8.
+Slow RF walks the detector caught within 10s: 20261121_104334_e20259
+Recommendation: NOT YET. It did catch the slow ~24s RF entries on held-out walks, but extra Bedroom_A false locks are still too common for a live override. Keep it offline, or log scores live without switching state.
+
+Plots: /Users/peterfink/espectre-project/evaluations/bathroom_crossing_plots
+Walk metrics: /Users/peterfink/espectre-project/evaluations/bathroom_crossing_walk_metrics.csv
+Frozen detector: /Users/peterfink/espectre-project/models/bathroom_crossing_detector.pkl  loaded_existing=True  threshold=0.75  sessions=12

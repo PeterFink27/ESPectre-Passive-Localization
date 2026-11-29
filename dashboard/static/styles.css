@@ -1,0 +1,472 @@
+:root {
+  --bg: #12151c;
+  --panel: #1b2030;
+  --panel-2: #242a3b;
+  --ink: #e8edf7;
+  --muted: #9aa6bf;
+  --line: #343b52;
+  --actual: #2ee0d0;
+  --actual-ink: #082422;
+  --tracker: #ffb020;
+  --tracker-ink: #2a1600;
+  --boosted: #c084fc;
+  --boosted-ink: #1b0b2e;
+  --ok: #3dd68c;
+  --wait: #d8c15a;
+  --stale: #e06c75;
+  --outside: #151922;
+  --hall: #2a3148;
+  --bed: #33405c;
+  --bath: #3a4a4f;
+  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip .k,
+.k {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wait);
+}
+
+.dot.ok { background: var(--ok); }
+.dot.stale { background: var(--stale); }
+.dot.waiting { background: var(--wait); }
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  padding: 8px 24px 24px;
+}
+
+.plan-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.legend-note {
+  margin: 0 0 0 auto;
+  max-width: 42ch;
+}
+
+.plan {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+}
+
+button.room {
+  font: inherit;
+  color: inherit;
+  border: 2px solid #4a5573;
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+}
+
+button.room:focus-visible {
+  outline: 2px solid var(--actual);
+  outline-offset: 3px;
+}
+
+.outside {
+  background: var(--outside);
+  min-height: 22%;
+  border-radius: 14px 14px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.outside .doorway.vertical {
+  width: 42px;
+  height: 10px;
+  background: var(--bg);
+  border: 2px solid #4a5573;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: -12px;
+}
+
+.apartment {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 12px 1.45fr 12px 0.95fr;
+  min-height: 58%;
+  background: #0e1218;
+  border-radius: 6px 6px 14px 14px;
+  overflow: hidden;
+}
+
+.apartment .room {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.hallway { background: var(--hall); }
+.bedroom { background: var(--bed); }
+.bathroom { background: var(--bath); }
+
+.room-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.apartment .doorway {
+  background: #0e1218;
+  border-top: 28px solid #4a5573;
+  border-bottom: 28px solid #4a5573;
+}
+
+.marker-slot {
+  min-height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+
+.marker {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.marker.small {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.marker.actual {
+  border-radius: 50%;
+  background: var(--actual);
+  color: var(--actual-ink);
+}
+
+.marker.tracker,
+.marker.baseline {
+  border-radius: 7px;
+  background: var(--tracker);
+  color: var(--tracker-ink);
+}
+
+.marker.boosted {
+  border-radius: 8px;
+  background: var(--boosted);
+  color: var(--boosted-ink);
+  transform: rotate(45deg);
+}
+
+.marker.boosted .glyph {
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
+.boost-only {
+  display: none;
+}
+
+body.boost-compare .boost-only {
+  display: block;
+}
+
+body.boost-compare .legend-item.boost-only {
+  display: flex;
+}
+
+body.boost-compare .default-tracker {
+  display: none;
+}
+
+body.boost-compare #pred-row {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.room.active-actual {
+  box-shadow: inset 0 0 0 3px var(--actual);
+}
+
+.room.active-tracker,
+.room.active-baseline {
+  box-shadow: inset 0 0 0 3px var(--tracker);
+}
+
+.room.active-boosted {
+  box-shadow: inset 0 0 0 3px var(--boosted);
+}
+
+.room.active-actual.active-tracker,
+.room.active-actual.active-baseline {
+  box-shadow: inset 0 0 0 3px var(--actual), inset 0 0 0 8px rgba(255, 176, 32, 0.55);
+}
+
+.room.active-actual.active-boosted {
+  box-shadow: inset 0 0 0 3px var(--actual), inset 0 0 0 8px rgba(192, 132, 252, 0.55);
+}
+
+.room.active-baseline.active-boosted {
+  box-shadow: inset 0 0 0 3px var(--tracker), inset 0 0 0 8px rgba(192, 132, 252, 0.55);
+}
+
+.room.active-actual.active-baseline.active-boosted {
+  box-shadow:
+    inset 0 0 0 3px var(--actual),
+    inset 0 0 0 7px rgba(255, 176, 32, 0.7),
+    inset 0 0 0 11px rgba(192, 132, 252, 0.55);
+}
+
+.diag {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pred-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pred-row strong,
+#raw-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.raw-box {
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.agree {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.agree.yes { color: var(--ok); }
+.agree.no { color: var(--stale); }
+
+.scores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 42px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.bar {
+  height: 8px;
+  background: #2a3146;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: #7aa2ff;
+}
+
+.sensors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sensor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.sensor .value {
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.badge.ok { background: #163526; color: var(--ok); }
+.badge.waiting { background: #3a3214; color: var(--wait); }
+.badge.stale { background: #3a1820; color: var(--stale); }
+.badge.replay { background: #1c2a44; color: #9dc0ff; }
+
+.keys ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legend-note {
+    margin-left: 0;
+  }
+
+  .apartment .room {
+    min-height: 180px;
+  }
+}
